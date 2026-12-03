@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062b43">
+  <meta name="description" content="Akuarium virtual interaktif. Arahkan ikan, beri makan, dan jelajahi dunia bawah laut.">
+  <title>Blue Haven — Interactive Aquarium</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Blue Haven home">
+        <span class="brand-mark">✦</span>
+        <span class="brand-copy"><strong>BLUE HAVEN</strong><small>YOUR LITTLE OCEAN</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a class="active" href="#aquarium">Aquarium</a>
+        <a href="#howto">Cara bermain</a>
+        <a href="#about">Tentang</a>
+      </nav>
+      <div class="header-actions">
+        <span class="live-pill"><i></i> LIVE OCEAN</span>
+        <button class="sound-toggle" id="soundToggle" aria-label="Aktifkan atau matikan suara" title="Suara">♫</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="aquarium">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> A MOMENT UNDER THE SEA</div>
+          <h1>Temukan tenang<br>di <em>dunia bawah laut.</em></h1>
+          <p>Selamat datang di akuarium kecilmu. Sentuh airnya, arahkan ikan, dan biarkan mereka menemanimu menjelajah.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="playButton">Mulai berinteraksi <span>↗</span></button>
+            <a class="text-link" href="#howto">Pelajari caranya <span>↓</span></a>
+          </div>
+          <div class="hero-note"><span class="note-icon">✧</span><span>Pengalaman interaktif untuk desktop dan ponsel.</span></div>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="fishCount">18</strong><span>IKAN BERENANG</span></div>
+          <div><strong id="feedCount">0</strong><span>MAKANAN DIBERIKAN</span></div>
+          <div><strong id="visitorCount">∞</strong><span>RUANG UNTUKMU</span></div>
+        </div>
+      </section>
+
+      <section class="tank-section" aria-label="Akuarium interaktif">
+        <div class="tank-toolbar">
+          <div class="tank-title"><span class="pulse-dot"></span><div><strong>Lagoon No. 01</strong><small>Coral garden · Tropical zone</small></div></div>
+          <div class="tank-controls">
+            <span class="control-hint" id="controlHint">Gerakkan kursor untuk memandu ikan</span>
+            <button class="icon-button" id="feedButton" title="Beri makan ikan" aria-label="Beri makan ikan">✦ <span>Beri makan</span></button>
+            <button class="icon-button" id="pauseButton" title="Jeda animasi" aria-label="Jeda animasi">Ⅱ</button>
+            <button class="icon-button" id="fullscreenButton" title="Layar penuh" aria-label="Layar penuh">⛶</button>
+          </div>
+        </div>
+        <div class="tank-frame" id="tankFrame">
+          <canvas id="fishCanvas" aria-label="Akuarium interaktif. Gerakkan pointer atau sentuh layar untuk mengarahkan ikan."></canvas>
+          <div class="tank-overlay top-left"><span class="tiny-label">UNDERWATER WORLD</span><strong>Explore freely.</strong></div>
+          <div class="tank-overlay bottom-left"><span class="mouse-icon">⌖</span><span id="tankMessage">Gerakkan mouse atau sentuh layar untuk mengajak ikan berenang.</span></div>
+          <div class="tank-overlay bottom-right"><span class="online-dot"></span> ECOSYSTEM ACTIVE</div>
+          <div class="tank-corner corner-tl"></div><div class="tank-corner corner-tr"></div>
+          <div class="tank-corner corner-bl"></div><div class="tank-corner corner-br"></div>
+        </div>
+        <div class="tank-footer">
+          <div class="species"><span class="species-icon">🐠</span><span><b>Penghuni lagoon</b><small>Clownfish, tang, butterflyfish & friends</small></span></div>
+          <div class="tank-tip"><span>✧</span> Ketuk area air untuk menjatuhkan makanan.</div>
+        </div>
+      </section>
+
+      <section class="interaction-cards" id="howto">
+        <div class="section-intro"><div class="eyebrow">MAKE A CONNECTION</div><h2>Laut ini meresponsmu.</h2><p>Interaksi sederhana, pengalaman yang hidup.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon blue">⌖</div><h3>Arahkan ikan</h3><p>Gerakkan mouse atau geser jari. Ikan akan berenang mendekati titik yang kamu arahkan.</p><span class="feature-number">01 / MOVE</span></article>
+          <article class="feature-card"><div class="feature-icon gold">✦</div><h3>Beri mereka makan</h3><p>Tekan tombol beri makan atau ketuk air. Ikan akan mendekati makanan yang jatuh.</p><span class="feature-number">02 / FEED</span></article>
+          <article class="feature-card"><div class="feature-icon mint">◌</div><h3>Nikmati suasana</h3><p>Amati gelembung, gerakan air, dan kehidupan kecil di taman karang.</p><span class="feature-number">03 / RELAX</span></article>
+        </div>
+      </section>
+
+      <section class="quote-panel" id="about">
+        <div class="quote-symbol">“</div><p>Take a deep breath.<br><em>You're underwater now.</em></p><span>BLUE HAVEN · A LITTLE DIGITAL ESCAPE</span>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">✦</span><span class="brand-copy"><strong>BLUE HAVEN</strong><small>YOUR LITTLE OCEAN</small></span></a><span>Made for curious minds and calm moments.</span><span>© <span id="year"></span> BLUE HAVEN</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./script.js"></script>
+</body>
+</html>

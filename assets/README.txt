@@ -1,0 +1,1 @@
+Folder ini disediakan untuk aset tambahan. Versi awal menggunakan ilustrasi Canvas sehingga tidak membutuhkan gambar eksternal.
